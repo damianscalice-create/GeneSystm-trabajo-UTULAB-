@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+        <title>Sistema de Gestión Deportiva Modular</title>
+    </head>
+    <body>
+        <header>
+            <nav id="nav" aria-label="Navegación principal"></nav>
+        </header>
+
+        <main>
+            <div id="app"></div>
+        </main>
+
+        <template id="view-inicio">
+            <h1>SGDM · Gestión Deportiva</h1>
+            <p>Organizá y seguí torneos de fútbol, ajedrez, eSports y más, en liga, eliminación directa o sistema suizo.</p>
+            <a class="btn" href="#buscar">Buscar torneos</a>
+            <h2>Últimos torneos</h2>
+            <div id="latest-tournaments"></div>
+        </template>
+
+        <template id="view-buscar">
+            <h1>Buscar torneos</h1>
+            <label>
+                Nombre o deporte
+                <input id="bs" oninput="lst()">
+            </label>
+            <label>
+                Formato
+                <select id="bf" onchange="lst()">
+                    <option value="">Todos los formatos</option>
+                    <option value="liga">Liga (todos contra todos)</option>
+                    <option value="eliminacion">Eliminación directa</option>
+                    <option value="suizo">Sistema suizo</option>
+                </select>
+            </label>
+            <div id="lst"></div>
+        </template>
+
+        <template id="view-login">
+            <h1>Ingresar</h1>
+            <p>Demo: elegí una cuenta de prueba o creá la tuya.</p>
+            <div id="demo-users"></div>
+
+            <h2>Crear cuenta</h2>
+            <label>
+                Nombre
+                <input id="rn">
+            </label>
+            <label>
+                Quiero ser
+                <select id="rr">
+                    <option value="participante">Participante</option>
+                    <option value="organizador">Organizador</option>
+                </select>
+            </label>
+            <button onclick="registro()">Crear cuenta</button>
+        </template>
+
+        <template id="view-crear">
+            <h1>Crear torneo</h1>
+            <label>Nombre<input id="cn"></label>
+            <label>Deporte o juego<input id="cs"></label>
+            <label>
+                Formato
+                <select id="cf">
+                    <option value="liga">Liga (todos contra todos)</option>
+                    <option value="eliminacion">Eliminación directa</option>
+                    <option value="suizo">Sistema suizo</option>
+                </select>
+            </label>
+            <label>Fecha de inicio<input id="ci" type="date"></label>
+            <label>Cierre de inscripción<input id="cd" type="date"></label>
+            <label>Cupo de equipos<input id="cc" type="number" min="2" max="256"></label>
+            <label>Reglas<textarea id="cr" rows="4"></textarea></label>
+            <button onclick="crear()">Crear torneo</button>
+        </template>
+
+        <template id="view-torneo">
+            <h1 id="tournament-title"></h1>
+            <p id="tournament-info"></p>
+
+            <h2>Reglas</h2>
+            <p id="tournament-rules"></p>
+            <div id="tournament-enrollment"></div>
+
+            <h2>Posiciones</h2>
+            <div class="tw">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Dif</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tournament-table"></tbody>
+                </table>
+            </div>
+
+            <h2>Partidos</h2>
+            <div id="tournament-matches"></div>
+            <div id="tournament-action"></div>
+        </template>
+
+        <template id="view-perfil">
+            <h1>Mi perfil</h1>
+            <p id="profile-info"></p>
+
+            <h2>Mis inscripciones</h2>
+            <div id="profile-enrollment"></div>
+
+            <div id="profile-tournaments"></div>
+        </template>
+
+        <template id="view-admin">
+            <h1>Panel de administración</h1>
+
+            <h2>Usuarios</h2>
+            <div class="tw">
+                <table>
+                    <thead><tr><th>Nombre</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="admin-users"></tbody>
+                </table>
+            </div>
+
+            <h2>Registro de actividad</h2>
+            <div class="tw">
+                <table>
+                    <thead><tr><th>Hora</th><th>Usuario</th><th>Acción</th></tr></thead>
+                    <tbody id="admin-log"></tbody>
+                </table>
+            </div>
+
+            <h2>Resultados cargados (disputas)</h2>
+            <div class="tw">
+                <table>
+                    <thead><tr><th>Torneo</th><th>Partido</th><th>Resultado</th><th>Cargó</th><th>Cuándo</th></tr></thead>
+                    <tbody id="admin-results"></tbody>
+                </table>
+            </div>
+
+            <p><button class="sec" onclick="resetDemo()">Reiniciar datos de demo</button></p>
+        </template>
+
+        <template id="view-denied">
+            <h1>Sin permiso</h1>
+            <p class="err">Solo usuarios autorizados pueden ver esta sección.</p>
+        </template>
+
+        <template id="view-not-found">
+            <h1>No encontrado</h1>
+            <p>Ese torneo no existe.</p>
+        </template>
+    </body>
+</html>
