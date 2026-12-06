@@ -1,0 +1,138 @@
+:root{
+    --bg:#fff;
+    --fg:#30143d;
+    --ac:#381dba;
+    --on:#fff;
+    --ok:#0a6b2d;
+    --er:#a11a1a;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+        --bg:#10151f;
+        --fg:#f2f5fa;
+        --ac:#7cb8ff;
+        --on:#10151f;
+        --ok:#6fe39a;
+        --er:#ff9a9a;
+    }
+}
+
+:root[data-theme="dark"]{
+    --bg:#10151f;
+    --fg:#f2f5fa;
+    --ac:#7cb8ff;
+    --on:#10151f;
+    --ok:#6fe39a;
+    --er:#ff9a9a;
+}
+
+html{
+    scroll-padding-top:env(safe-area-inset-top,0px)
+}
+
+body{
+    font:18px/1.55 system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--fg);
+    margin:0;
+}
+
+header{
+    background:var(--ac);
+    padding:.6rem 1rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.3rem 1rem
+}
+header a{
+    color:var(--on);
+    font-weight:700;
+    text-decoration:none;
+    padding:.2rem 0
+}
+header a:hover{
+    text-decoration:underline
+}
+main{
+    max-width:900px;
+    margin:auto;
+    padding:1rem
+}
+input,select,textarea,button{
+    font:inherit;
+    padding:.6rem;
+    margin:.2rem 0 .8rem;
+    width:100%;
+    box-sizing:border-box;
+    border:2px solid var(--fg);
+    border-radius:6px;
+    background:var(--bg);
+    color:var(--fg)
+}
+button,.btn{
+    background:var(--ac);
+    color:var(--on);
+    border:0;
+    cursor:pointer;
+    font-weight:700;
+    width:auto;
+    display:inline-block;
+    padding:.6rem 1.2rem;
+    border-radius:6px;
+    text-decoration:none;
+    margin-right:.4rem
+}
+button.sec{
+    background:none;
+    color:var(--fg);
+    border:2px solid var(--fg);
+}
+
+.tw{
+    overflow-x:auto
+}
+
+table{
+    border-collapse:collapse;
+    width:100%
+}
+
+td,th{
+    border:1px solid var(--fg);
+    padding:.4rem .6rem;
+    text-align:left;
+}
+
+.card{
+    border:2px solid var(--fg);
+    border-radius:8px;
+    padding:1rem;
+    margin:.8rem 0
+}
+.row{
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap
+}
+.row input{
+    width:6rem
+}
+.err{
+    color:var(--er);
+    font-weight:700
+}
+.ok{
+    color:var(--ok);
+    font-weight:700
+}
+a{
+    color:var(--ac)
+}
+:focus-visible{
+    outline:3px solid #f5a623;
+    outline-offset:2px
+}
