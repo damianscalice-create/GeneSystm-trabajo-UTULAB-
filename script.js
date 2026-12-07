@@ -104,16 +104,15 @@ function ronda(){
     if(tm.length<2)
         return fl('err','Se necesitan al menos 2 equipos inscriptos.');
     if(t.format==='liga'){
-            if(last)
-                return fl('err','El calendario ya fue generado.');
+        if(last)
+            return fl('err','La tabla de puntajes ya fue generada.');
         let a=tm.slice();
         if(a.length%2)a.push(null);
             const n=a.length;
 
         for(let r=0;r<n-1;r++){
             for(let i=0;i<n/2;i++)
-                if(a[i]&&a[n-1-i])t.matches.push({
-                rnd:r+1,a:a[i],b:a[n-1-i]});
+                if(a[i]&&a[n-1-i])t.matches.push({rnd:r+1,a:a[i],b:a[n-1-i]});
                 a=[a[0],a[n-1],...a.slice(1,n-1)]
             }
         }
@@ -136,7 +135,7 @@ function ronda(){
     }
     lg('generar ronda '+t.name);
     save();
-    fl('ok','Calendario actualizado.')
+    fl('ok','Tabla de puntajes actualizada.')
 }
 
 function adm(i,a){
@@ -217,7 +216,7 @@ function renderTournament(){
     ).join('')||'<p>Todavía no hay partidos.</p>';
 
     document.getElementById('tournament-action').innerHTML=can(t)?
-        `<button onclick="ronda()">${t.format==='liga'?'Generar calendario':'Generar siguiente ronda'}</button>`:''
+        `<button onclick="ronda()">${t.format==='liga'?'Generar tabla':'Generar siguiente ronda'}</button>`:''
 }
 
 function renderProfile(){
